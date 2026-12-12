@@ -1,4 +1,12 @@
 
+      - name: Verify Android Embedding
+        run: |
+          echo "Checking Android Manifest..."
+          test -f android/app/src/main/AndroidManifest.xml
+          cat android/app/src/main/AndroidManifest.xml
+          grep -q 'android:value="2"' android/app/src/main/AndroidManifest.xml
+          echo "Embedding V2 detected."
+          
 name: DATEWISE Build APK
 
 on:
