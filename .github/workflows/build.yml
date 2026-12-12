@@ -41,3 +41,5 @@ jobs:
           find . -name "AndroidManifest.xml"
           echo "ANDROID CONTENT:"
           find android -maxdepth 7 -type f
+          echo "UPPERCASE ANDROID:"
+          find Android -maxdepth 7 -type f
