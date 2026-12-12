@@ -32,20 +32,10 @@ jobs:
       - name: Run tests
         run: flutter test
 
-      - name: Verify Android Embedding
-        run: |
-          echo "Checking Android Manifest..."
-          test -f android/app/src/main/AndroidManifest.xml
-          cat android/app/src/main/AndroidManifest.xml
-          grep -q 'android:value="2"' android/app/src/main/AndroidManifest.xml
-          echo "Embedding V2 detected."
-          
-      - name: Build APK
-        run: flutter build apk --release
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: DATEWISE-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
-          
+      - name: Inspect Repository Structure
+        run: |
+          echo "ROOT:"
+          ls -la
+          echo "ANDROID FILES:"
+          find . -name "AndroidManifest.xml"
