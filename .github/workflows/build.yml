@@ -39,3 +39,5 @@ jobs:
           ls -la
           echo "ANDROID FILES:"
           find . -name "AndroidManifest.xml"
+          echo "ANDROID CONTENT:"
+          find android -maxdepth 7 -type f
